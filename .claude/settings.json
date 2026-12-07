@@ -1,0 +1,31 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(make check)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git rev-parse*)"
+    ],
+    "ask": [
+      "Bash(git push*)",
+      "Bash(pip install*)",
+      "Edit(./Makefile)",
+      "Edit(./pyproject.toml)",
+      "Edit(./LICENSE)",
+      "Edit(./.github/**)",
+      "Edit(./.claude/**)",
+      "Edit(./CLAUDE.md)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(rm -rf*)",
+      "Read(./.env*)"
+    ]
+  }
+}

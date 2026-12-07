@@ -1,0 +1,27 @@
+# Claude Code: personal settings and review patches stay local
+.claude/settings.local.json
+.claude/review/
+
+# Secrets never enter the repository
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Front end
+node_modules/
+web/dist/
+
+# Editors and systems
+.DS_Store
+.idea/
+.vscode/
