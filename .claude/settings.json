@@ -1,31 +1,67 @@
 {
+  "advisorModel": "fable",
   "sandbox": {
     "enabled": true,
     "allowUnsandboxedCommands": false,
-    "failIfUnavailable": true
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "git push *",
+      "git fetch *",
+      "git pull *",
+      "gh *"
+    ],
+    "network": {
+      "allowedDomains": [
+        "pypi.org",
+        "files.pythonhosted.org"
+      ]
+    }
   },
   "permissions": {
     "allow": [
       "Bash(make check)",
-      "Bash(git status*)",
-      "Bash(git diff*)",
-      "Bash(git log*)",
-      "Bash(git rev-parse*)"
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git rev-parse *)",
+      "Bash(mkdir -p .review)",
+      "Edit(./.review/**)"
     ],
     "ask": [
-      "Bash(git push*)",
-      "Bash(pip install*)",
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(pip install *)",
+      "Bash(python -m pip install *)",
+      "Bash(python3 -m pip install *)",
+      "Bash(uv add *)",
+      "Bash(uv pip install *)",
       "Edit(./Makefile)",
       "Edit(./pyproject.toml)",
       "Edit(./LICENSE)",
+      "Edit(./TASKS.md)",
+      "Edit(./docs/interface.md)",
       "Edit(./.github/**)",
       "Edit(./.claude/**)",
-      "Edit(./CLAUDE.md)"
+      "Edit(./CLAUDE.md)",
+      "WebFetch(domain:db.satnogs.org)",
+      "WebFetch(domain:network.satnogs.org)"
     ],
     "deny": [
-      "Bash(git push --force*)",
-      "Bash(rm -rf*)",
-      "Read(./.env*)"
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "Bash(gh secret *)",
+      "Bash(gh auth token *)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)"
     ]
   }
 }

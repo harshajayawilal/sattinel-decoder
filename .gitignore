@@ -1,6 +1,6 @@
 # Claude Code: personal settings and review patches stay local
 .claude/settings.local.json
-.claude/review/
+.review/
 
 # Secrets never enter the repository
 .env
@@ -16,10 +16,6 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
-
-# Front end
-node_modules/
-web/dist/
 
 # Editors and systems
 .DS_Store
