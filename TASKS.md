@@ -4,7 +4,8 @@ This file is the single tracker. A task's box is ticked in its own pull request,
 
 ## How to work a task
 
-- One task is one branch and one pull request. Tasks are done in order.
+- One task is one branch and one pull request. Tasks are done in order, one at a time.
+- A task with a part for the owner is not ticked in its own pull request. It is ticked in the next one, once the owner confirms.
 - Read `docs/interface.md` before any task that touches the two addresses.
 - A part marked **Owner** is done by the owner, outside the repository.
 - No task fetches frames from SatNOGS, and no task needs a key.

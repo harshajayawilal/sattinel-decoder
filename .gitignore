@@ -1,5 +1,6 @@
 # Claude Code: personal settings and review patches stay local
 .claude/settings.local.json
+.claude/.cc-writes/
 .review/
 
 # Secrets never enter the repository

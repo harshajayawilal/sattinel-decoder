@@ -11,10 +11,24 @@
       "git pull *",
       "gh *"
     ],
+    "filesystem": {
+      "denyRead": [
+        "~/.ssh",
+        "~/.aws",
+        "~/.gnupg",
+        "~/.config/gh"
+      ]
+    },
     "network": {
       "allowedDomains": [
         "pypi.org",
         "files.pythonhosted.org"
+      ],
+      "deniedDomains": [
+        "satnogs.org",
+        "*.satnogs.org",
+        "db.satnogs.org",
+        "network.satnogs.org"
       ]
     }
   },
@@ -30,6 +44,8 @@
     ],
     "ask": [
       "Bash(git push *)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
       "Bash(gh *)",
       "Bash(pip install *)",
       "Bash(python -m pip install *)",
@@ -44,14 +60,16 @@
       "Edit(./.github/**)",
       "Edit(./.claude/**)",
       "Edit(./CLAUDE.md)",
-      "WebFetch(domain:db.satnogs.org)",
-      "WebFetch(domain:network.satnogs.org)"
+      "WebFetch(domain:satnogs.org)",
+      "WebFetch(domain:*.satnogs.org)"
     ],
     "deny": [
       "Bash(git push --force *)",
       "Bash(git push -f *)",
       "Bash(git push * --force*)",
       "Bash(git push * -f*)",
+      "Bash(git push * main)",
+      "Bash(git push *:main)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
       "Bash(gh pr merge *)",
