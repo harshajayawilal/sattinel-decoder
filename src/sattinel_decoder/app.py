@@ -3,7 +3,7 @@
 import json
 import os
 import re
-from typing import Any
+from typing import Any, TypeGuard
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
@@ -22,16 +22,27 @@ class BadRequest(Exception):
     """The whole call is refused with HTTP status 400."""
 
 
+def _is_text(value: object) -> TypeGuard[str]:
+    """True for text that can be sent back as UTF-8 (no lone surrogates)."""
+    if not isinstance(value, str):
+        return False
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def _parse(body: bytes) -> tuple[str, list[tuple[str, str]]]:
     try:
         request = json.loads(body)
-    except ValueError:
+    except (ValueError, RecursionError):
         raise BadRequest("body is not JSON") from None
     if not isinstance(request, dict):
         raise BadRequest("body must be a JSON object")
 
     decoder_name = request.get("decoder")
-    if not isinstance(decoder_name, str):
+    if not _is_text(decoder_name):
         raise BadRequest("decoder is missing or is not text")
     if decoder_name not in DECODERS:
         raise BadRequest(f"unknown decoder: {decoder_name}")
@@ -49,10 +60,10 @@ def _parse(body: bytes) -> tuple[str, list[tuple[str, str]]]:
         if not isinstance(frame, dict):
             raise BadRequest(f"frame {index} is not a JSON object")
         frame_id = frame.get("id")
-        if not isinstance(frame_id, str):
+        if not _is_text(frame_id):
             raise BadRequest(f"frame {index}: id is missing or is not text")
         hex_text = frame.get("hex")
-        if not isinstance(hex_text, str):
+        if not _is_text(hex_text):
             raise BadRequest(f"frame {index}: hex is missing or is not text")
         if len(hex_text) > 2 * MAX_FRAME_BYTES:
             raise BadRequest(

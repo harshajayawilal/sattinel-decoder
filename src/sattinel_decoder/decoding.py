@@ -32,9 +32,19 @@ DECODERS = _find_decoders()
 
 
 def _json_can_carry(value: object) -> bool:
-    if value is None or isinstance(value, (bool, int, str)):
+    if value is None or isinstance(value, (bool, int)):
         return True
-    return isinstance(value, float) and math.isfinite(value)
+    if isinstance(value, str):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            return False
+        return True
+    if isinstance(value, float):
+        return math.isfinite(value)
+    if isinstance(value, list):
+        return all(_json_can_carry(item) for item in value)
+    return False
 
 
 def decode(decoder_name: str, frame: bytes) -> tuple[dict[str, Any], list[str]]:

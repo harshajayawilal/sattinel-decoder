@@ -171,6 +171,10 @@ def test_every_shipped_decoder_is_offered() -> None:
         b'{"decoder": "grbbeta", "frames": [{"id": 1, "hex": "00"}]}',
         b'{"decoder": "grbbeta", "frames": [{"id": "a"}]}',
         b'{"decoder": "grbbeta", "frames": [{"id": "a", "hex": 0}]}',
+        b"[" * 100_000,
+        b'{"decoder": "\\ud800", "frames": [{"id": "a", "hex": "00"}]}',
+        b'{"decoder": "grbbeta", "frames": [{"id": "\\ud800", "hex": "00"}]}',
+        b'{"decoder": "grbbeta", "frames": [{"id": "a", "hex": "\\ud800"}]}',
     ],
 )
 def test_malformed_request_is_refused(client: TestClient, body: bytes) -> None:
@@ -222,6 +226,9 @@ def test_values_json_cannot_carry_are_null_and_listed(
             "text": "x",
             "infinite": -math.inf,
             "raw": b"\x00",
+            "numbers": [1, 2.5],
+            "numbers_with_nan": [1, math.nan],
+            "lone_surrogate": "\ud800",
         }
 
     monkeypatch.setattr(library, "get_fields", stand_in_get_fields)
@@ -239,8 +246,17 @@ def test_values_json_cannot_carry_are_null_and_listed(
                 "text": "x",
                 "infinite": None,
                 "raw": None,
+                "numbers": [1, 2.5],
+                "numbers_with_nan": None,
+                "lone_surrogate": None,
             },
-            "not_json": ["not_a_number", "infinite", "raw"],
+            "not_json": [
+                "not_a_number",
+                "infinite",
+                "raw",
+                "numbers_with_nan",
+                "lone_surrogate",
+            ],
         }
     ]
 
