@@ -4,11 +4,16 @@ version = "0.1.0"
 description = "Turns a satellite's raw telemetry frame into named fields, using satnogs-decoders."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "satnogs-decoders==1.135.0",
+    "starlette==1.10.0",
+    "uvicorn==0.57.0",
+]
 
 [dependency-groups]
 dev = [
     "detect-secrets==1.5.0",
+    "httpx==0.29.0",
     "mypy==2.4.1",
     "pytest==9.2.0",
     "ruff==0.17.7",
@@ -28,6 +33,11 @@ select = ["E", "F", "W", "I", "B", "UP"]
 strict = true
 mypy_path = "src"
 files = ["src", "tests"]
+
+# satnogs-decoders ships no type information.
+[[tool.mypy.overrides]]
+module = ["satnogsdecoders", "satnogsdecoders.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
