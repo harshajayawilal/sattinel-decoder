@@ -19,7 +19,7 @@ This file is the single tracker. A task's box is ticked in its own pull request,
 
 ## Tasks
 
-- [ ] **D-1 · Skeleton and check command** (**Owner**: protect `main` once the checks run on pull requests)
+- [x] **D-1 · Skeleton and check command** (**Owner**: protect `main` once the checks run on pull requests)
   - Done when: `make check` runs the style check, the type check, the tests and a scan for secrets, and passes. One file names the Python version. Dependencies are pinned. The same checks run in public on every pull request. The README says what the service does and how to run it, and carries the AGPLv3 notice. The licence file is unchanged.
 - [ ] **D-2 · Decode and version addresses**
   - After: D-1.
