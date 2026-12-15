@@ -9,6 +9,9 @@ export UV_PYTHON_DOWNLOADS
 
 RUN := uv run --no-sync
 
+# Recipes run in bash, so a pipe can be told to fail when any part fails.
+SHELL := /bin/bash
+
 .PHONY: check sync lint format types test secrets
 
 check: sync lint format types test secrets
@@ -31,5 +34,5 @@ test:
 # Scans every file git tracks or would track. uv.lock is left out:
 # its hashes look like secrets.
 secrets:
-	git ls-files -z --cached --others --exclude-standard \
+	set -o pipefail; git ls-files -z --cached --others --exclude-standard \
 	  | xargs -0 $(RUN) detect-secrets-hook --baseline .secrets.baseline --exclude-files '^uv\.lock$$'

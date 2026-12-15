@@ -19,9 +19,9 @@ This file is the single tracker. A task's box is ticked in its own pull request,
 
 ## Tasks
 
-- [ ] **D-1 · Skeleton and check command** (**Owner**: protect `main` once the checks run on pull requests)
+- [x] **D-1 · Skeleton and check command** (**Owner**: protect `main` once the checks run on pull requests)
   - Done when: `make check` runs the style check, the type check, the tests and a scan for secrets, and passes. One file names the Python version. Dependencies are pinned. The same checks run in public on every pull request. The README says what the service does and how to run it, and carries the AGPLv3 notice. The licence file is unchanged.
-- [ ] **D-2 · Decode and version addresses**
+- [x] **D-2 · Decode and version addresses**
   - After: D-1.
   - Done when: both addresses of `docs/interface.md` work with satnogs-decoders pinned to one version. Tests decode the real GRBBeta frames in `tests/data/`. A frame that cannot be decoded is an entry in the answer, with a test. Field names pass through unchanged and the service converts nothing. The README credits SatNOGS for the frames under CC BY-SA 4.0. The open points in `docs/interface.md` are settled with the owner and written into that file.
 - [ ] **D-3 · Container that reports its commit**
